@@ -31,7 +31,7 @@ The map groups about 900 parking spots into about 600 pins. A server must not ch
 | `RidingRestriction` | `uniqueId`, `part`, `noElectricBikes`, `speedLimit` | `noElectricBikes: true`, or `speedLimit: 15` |
 | `CityLimits` | `uniqueId`, `part` | The city boundary |
 
-Zones are as the city published them: never merged, simplified or clipped. `uniqueId` is the city's own id, so use it as the key. The feature `id` (`uniqueId/part`) is unique for zones.
+Zones are as the city published them: never merged, simplified or clipped. A polygon can have a hole (one no-riding zone did on 24 Dec 2026), so test the inner rings too. `uniqueId` is the city's own id, so use it as the key. The feature `id` (`uniqueId/part`) is unique for zones.
 
 ## How it runs
 
