@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "version": "6e3de9c9b5e04083",
+  "previousVersion": null,
+  "generatedAt": "2026-12-24T20:49:02.946Z",
+  "publishedAt": "2026-12-24T20:49:03.184Z",
+  "sourceImportDate": "2026-12-24",
+  "credit": "Zone data: Tel Aviv-Yafo Municipality (open data)",
+  "counts": {
+    "zones": 633,
+    "boundary": 1,
+    "dockless": 2,
+    "no-ride": 39,
+    "station-zone": 17,
+    "no-park:area": 14,
+    "no-park:spot": 517,
+    "low-speed": 43,
+    "pads": 597,
+    "pads:station": 586,
+    "pads:dockless": 11,
+    "pads:address": 589,
+    "pads:addressEn": 589,
+    "cells": 920,
+    "points": 576,
+    "points:badge": 531,
+    "points:label": 53,
+    "raw870:station-zone": 16,
+    "raw870:no-park-area": 17
+  },
+  "enforcement": {
+    "CityLimits": 1,
+    "ParkingLimit": 704,
+    "RidingRestriction:noElectricBikes": 43,
+    "RidingRestriction:speedLimit15": 46,
+    "Station": 920
+  },
+  "files": {
+    "manifest.json": {
+      "bytes": 17164,
+      "sha256": "ebb59a0b000bfa76e9188a836a44a5ae4039bd13061e979eb657225c8b7598f8"
+    },
+    "tlv-zones.json": {
+      "bytes": 360738,
+      "sha256": "e91eef5902291b3dc198e275c038e0f7b0ab6668453bc33b730948f46957b308"
+    },
+    "tlv-pads.json": {
+      "bytes": 147300,
+      "sha256": "71841a6038beaab10a80db95adf0cb6fc00844deb03d227f12033ad48955828a"
+    },
+    "tlv-zone-points.json": {
+      "bytes": 103534,
+      "sha256": "1712f5d19c1cdb36a3e3b1b843b42a8e9fcce93e3542ac4a181300980f6ca6c1"
+    },
+    "tlv-enforcement.json": {
+      "bytes": 1481851,
+      "sha256": "0e8e6edd862b0d9a55b47fb15200e65cbe1b72c85a63066cccd9babcda25c613"
+    }
+  }
+}
