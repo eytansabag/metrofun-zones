@@ -1,7 +1,7 @@
 {
-  "result": "published",
-  "checkedAt": "2026-12-24T20:49:03.211Z",
-  "lastGoodCheckAt": "2026-12-24T20:49:03.211Z",
+  "result": "unchanged",
+  "checkedAt": "2026-12-24T20:51:36.437Z",
+  "lastGoodCheckAt": "2026-12-24T20:51:36.437Z",
   "liveVersion": "6e3de9c9b5e04083",
   "tries": 1,
   "failedGates": []
