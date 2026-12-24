@@ -1,0 +1,31 @@
+{
+  "_about": [
+    "English for the few cell-address streets the city's own English cannot give, or gives broken.",
+    "Keyed by the Hebrew street as the cells spell it, without the house number. `en` is the whole English street, suffix included;",
+    "`houseNumber: false` drops the number (a beach or a compound has no house 2). Read by fetch-tlv-zones.mjs; see README.md.",
+    "Everything else comes from the city's street layers. Checked by hand on 25 Sep; an entry no cell uses warns (soft:overridesUsed)."
+  ],
+  "streets": {
+    "הילטון צפון": { "en": "Hilton North Beach", "houseNumber": false, "why": "A beach, not a street: no row in the street tables. The city's beach layer calls it חוף הילטון." },
+    "שרתון דתיים (נפרד)": { "en": "Sheraton Religious Beach", "houseNumber": false, "why": "The separate-bathing beach, not a street: no row in the street tables." },
+    "הצוק הדרומי": { "en": "Tzuk South Beach", "houseNumber": false, "why": "A beach, not a street: no row in the street tables. The city's beach layer calls it חוף הצוק הדרומי." },
+    "רכבת קלה קו אדום": { "en": "Red Line Light Rail", "houseNumber": false, "why": "The light-rail line, not a street: no row in the street tables." },
+    "התחנה מנשיה": { "en": "HaTachana Compound", "houseNumber": false, "why": "The old Jaffa station compound: in the street table (code 3942, a מתחם) with no English." },
+    "השלושה": { "en": "Hashlosha St", "houseNumber": true, "why": "A named street (code 794) whose rows carry no English." },
+    "רוטשילד": { "en": "Rothschild Blvd", "houseNumber": true, "why": "The city spells it ROTHSHILD." },
+    "רמברנדט": { "en": "Rembrandt St", "houseNumber": true, "why": "The city spells it REMBERANDT." },
+    "אוליפנט": { "en": "Oliphant St", "houseNumber": true, "why": "The city spells it OLIPHPANT." },
+    "הושע": { "en": "Hoshea St", "houseNumber": true, "why": "The city spells it HOSHW'A." },
+    "המלך חירם": { "en": "Hamelekh Hiram St", "houseNumber": true, "why": "The city spells it HAMEHLEH CHIRAM; its own SHLOMO HAMELEKH has the right form." },
+    "דוד המלך": { "en": "David Hamelekh Blvd", "houseNumber": true, "why": "The city spells it DAVID HAMELLECH; its own SHLOMO HAMELEKH has the right form." },
+    "נמל תל אביב": { "en": "Namal Tel Aviv St", "houseNumber": true, "why": "The city spells it NAMEL TEL AVIV." },
+    "על פרשת דרכים": { "en": "Al Parashat Drakhim St", "houseNumber": true, "why": "The city runs it together as ALPARASHAT DRAKEIM." },
+    "הרברט סמואל": { "en": "Herbert Samuel Promenade", "houseNumber": true, "why": "The city's English drops Herbert (SAMUEL), and a רציף gets no suffix: it read \"106 Samuel\"." },
+    "לוינסקי": { "en": "Elhanan Leib Levinsky St", "houseNumber": true, "why": "The city spells it ELHANAN EIB LEVINSKY." },
+    "חכמי דוד": { "en": "Hakhmei David St", "houseNumber": true, "why": "The city's English is cut to HACKMEY, without David." },
+    "כ\"ג יורדי הסירה": { "en": "Kaf-Gimel Yordei Hasira St", "houseNumber": true, "why": "The city's English stops at 20 letters: KAF-GIMEL YORDI HASI." },
+    "מנדלי מוכר ספרים": { "en": "Mendele Mokher Sfarim St", "houseNumber": true, "why": "The city's English stops at 20 letters: MENDELI MOKHER SFARI." },
+    "מרכז בעלי מלאכה": { "en": "Merkaz Ba'alei Melakha St", "houseNumber": true, "why": "The city's English stops at 20 letters: MERKAZ BA'ALEY MALKH." },
+    "מתתיהו כהן גדול": { "en": "Matityahu Cohen Gadol St", "houseNumber": true, "why": "The city's English stops at 20 letters: MATITYAHU CHOEN GADO." }
+  }
+}

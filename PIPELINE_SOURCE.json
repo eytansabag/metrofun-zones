@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "a5580c2bccc9ae2226998a0734d10c78077a5711",
+  "files": {
+    "address-overrides-en.json": {
+      "sha256": "5ac4858d99d9e90afe4cc503cf3bfe1c26449e96097ee5390fb3001f59f048e8",
+      "sourceSha256": "5ac4858d99d9e90afe4cc503cf3bfe1c26449e96097ee5390fb3001f59f048e8"
+    },
+    "addresses-en.mjs": {
+      "sha256": "153ce2d8a2da1ad36ca9a0c200381efc734ce6bc13fc183d949f6592abc49279",
+      "sourceSha256": "21d8ac14260af38a18fe8889d7428dbda746d8adc54f02871b3caf92ab33107e"
+    },
+    "enforcement.mjs": {
+      "sha256": "bee5856804d73337e12d03b0b9ddd9d800739bfa432e1b303fa9a9970c158a01",
+      "sourceSha256": "3b0c170b57a32b9ed47c0fb4433ff328d09d25bc711c0c07f7f7f3982607cbe5"
+    },
+    "fetch-tlv-zones.mjs": {
+      "sha256": "3836a017aa656f5f3d8ea24094f10f3cbbb5a91a1fa9778be2a2e7f21d2435c0",
+      "sourceSha256": "cd0180bf8fe1c8146f65d561f6fcfba80019e43c09949a497b00db1ff39cf8da"
+    },
+    "package-lock.json": {
+      "sha256": "0b5e5cb0118e154be3b8a5bfca6dfff7636859a5cb3a26bb7f685435d887076b",
+      "sourceSha256": "0b5e5cb0118e154be3b8a5bfca6dfff7636859a5cb3a26bb7f685435d887076b"
+    },
+    "package.json": {
+      "sha256": "8b1f507aa40d2cd165c10abc657ac890272dd5d7b512b9f61cc7953bb610a253",
+      "sourceSha256": "8b1f507aa40d2cd165c10abc657ac890272dd5d7b512b9f61cc7953bb610a253"
+    },
+    "pads.mjs": {
+      "sha256": "92a97288b057dd43c56417a739f24a9d15656da9dcccbc9cb580f593dc17f64e",
+      "sourceSha256": "f1bb49188a7d95557b6bec53121f926c9363e9ef5e8a2da76d7fd550adbe06a0"
+    },
+    "production-parking-limits.json": {
+      "sha256": "c1aafaae039dcd9f00d6e500ae408b59ae3a97cd0e3a72bad9c7d77efeb59816",
+      "sourceSha256": "a0ef6c3d85b92af22af22b54d7f2ff3a0f31ccd41a1af5bb900380207dd13a13"
+    },
+    "test/addresses-en.test.mjs": {
+      "sha256": "08781840262a7683f8bf5db5d429a729032bd8fa383ff70037a4f8d496987bdf",
+      "sourceSha256": "c1d32c1529c9766355c9223fb638e1061a8ab7cc0b1b2fab71a97dc3e938689d"
+    },
+    "test/enforcement.test.mjs": {
+      "sha256": "7dc7700652600cea5740d10a91982d82e30c9fa2d9f6319139ba8424c0cdcc03",
+      "sourceSha256": "7dc7700652600cea5740d10a91982d82e30c9fa2d9f6319139ba8424c0cdcc03"
+    },
+    "test/pads.test.mjs": {
+      "sha256": "1d33790957266ab5fe97527bfb42c85f2b174fd9040b7686f01fa2fa3a9fa6d1",
+      "sourceSha256": "8ce63efce8f64f168872e8ccc45d45f3d2c7bb3058a0a8b16d0ee47ec289301d"
+    }
+  }
+}

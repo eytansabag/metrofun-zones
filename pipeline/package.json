@@ -1,0 +1,18 @@
+{
+  "name": "metrofun-tlv-zones",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the bundled Tel Aviv zone and parking-pad assets from the city's open GIS layers. Self-contained: never installed into the app.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "zones": "node fetch-tlv-zones.mjs",
+    "test": "node --test test/pads.test.mjs test/addresses-en.test.mjs test/enforcement.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.4.0"
+  }
+}

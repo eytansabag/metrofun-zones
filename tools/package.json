@@ -1,0 +1,7 @@
+{
+  "name": "metrofun-zones-tools",
+  "private": true,
+  "type": "module",
+  "description": "Only for refreshing pipeline/ from its private source; the daily job never installs this.",
+  "devDependencies": { "@babel/parser": "7.28.4" }
+}

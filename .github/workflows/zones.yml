@@ -1,0 +1,102 @@
+name: Zones
+
+on:
+  schedule:
+    # Israel time, winter (summer is one hour later). The city reloads its
+    # layers at about 01:35. Odd minutes: GitHub drops runs at the full hour.
+    - cron: '47 0 * * *' # 02:47
+    - cron: '17 4 * * *' # 06:17
+    - cron: '47 10 * * *' # 12:47
+  workflow_dispatch:
+    inputs:
+      accept_counts:
+        description: A person checked it, and the city really changed a layer by more than 25%
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: zones
+  cancel-in-progress: false
+
+jobs:
+  zones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and test
+        run: |
+          npm --prefix pipeline ci --no-audit --no-fund
+          npm --prefix pipeline test
+          node --test test/*.test.mjs
+
+      - name: Open the live site
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --depth=1 origin gh-pages
+            git worktree add -B gh-pages site FETCH_HEAD
+          else
+            git worktree add --detach site
+            git -C site checkout --orphan gh-pages
+            git -C site rm -rfq .
+          fi
+
+      - name: Build from the city and publish
+        id: run
+        env:
+          ACCEPT: ${{ inputs.accept_counts && '--accept-counts' || '' }}
+        run: |
+          set +e
+          node tools/run.mjs site $ACCEPT
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Put it online
+        run: |
+          cd site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "$(node -p "const s=JSON.parse(require('fs').readFileSync('v1/status.json'));s.result+' '+(s.liveVersion||'none')")"
+          git push origin HEAD:gh-pages
+
+      - name: Keep the raw city data for two weeks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-raw
+          path: raw
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Raise or close the alarm
+        env:
+          CODE: ${{ steps.run.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --search 'Zones feed in:title' --json number --jq '.[0].number // empty')
+          if [ "$CODE" = 0 ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "Healthy again: $RUN_URL"; fi
+            exit 0
+          fi
+          # A data gate needs a person now. The city's server being down needs
+          # one only once no run has worked for a day.
+          stale=$(node -p "const s=JSON.parse(require('fs').readFileSync('site/v1/status.json'));!s.lastGoodCheckAt||Date.now()-Date.parse(s.lastGoodCheckAt)>864e5?1:0")
+          if [ "$CODE" = 1 ] || [ "$stale" = 1 ]; then
+            if [ -z "$open" ]; then
+              gh issue create --title 'Zones feed: the last run did not publish' --body "The last good version is still live, so riders see correct zones from that day. $(cat site/v1/status.json) $RUN_URL"
+            fi
+          fi
+          exit "$CODE"
