@@ -2,6 +2,11 @@
   "schema": 1,
   "versions": [
     {
+      "version": "39bef1e92e8738f3",
+      "publishedAt": "2026-12-25T07:03:39.942Z",
+      "sourceImportDate": "2026-12-25"
+    },
+    {
       "version": "6e3de9c9b5e04083",
       "publishedAt": "2026-12-24T20:49:03.184Z",
       "sourceImportDate": "2026-12-24"

@@ -1,0 +1,879 @@
+{
+  "version": "39bef1e92e8738f3",
+  "sha256": "39bef1e92e8738f3be0ea3ccd4acff18e69ebe6dd9a9fa6e70c2936efce74e3a",
+  "generatedAt": "2026-12-25T07:03:39.717Z",
+  "source": {
+    "service": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer",
+    "licence": "Tel Aviv-Yafo Municipality open data (opendata.tel-aviv.gov.il, datasets 40, 73, 103, 104): may be shared and adapted for any purpose with appropriate credit; provided as is, with no guarantee of continued provision or format.",
+    "credit": "Zone data: Tel Aviv-Yafo Municipality (open data)",
+    "layers": {
+      "boundary": {
+        "id": 890,
+        "name": "גבול העיר",
+        "geometryType": "esriGeometryPolygon",
+        "features": 1,
+        "date_import": null,
+        "etag": "\"1798172508\""
+      },
+      "rides": {
+        "id": 995,
+        "name": "אזור מוגבל נסיעה וממותן תנועה לכלים שיתופיים",
+        "geometryType": "esriGeometryPolygon",
+        "features": 89,
+        "date_import": "25/12/2026 01:35:25",
+        "etag": "\"1798172508\""
+      },
+      "noPark": {
+        "id": 870,
+        "name": "אזור מוגבל חניה לכלים שיתופיים זעירים",
+        "geometryType": "esriGeometryPolygon",
+        "features": 730,
+        "date_import": "25/12/2026 01:35:11",
+        "etag": "\"1798172508\""
+      },
+      "cells": {
+        "id": 860,
+        "name": "תאי חניה לכלים זעירים",
+        "geometryType": "esriGeometryPoint",
+        "features": 924,
+        "date_import": "25/12/2026 01:34:57",
+        "etag": "\"1798172508\""
+      },
+      "streets": {
+        "id": 507,
+        "name": "צירי רחוב",
+        "geometryType": "esriGeometryPolyline",
+        "features": 8874,
+        "fields": [
+          "t_rechov",
+          "shem_angli",
+          "k_rechov",
+          "t_sug"
+        ],
+        "etag": "\"1798172506\""
+      },
+      "streetNames": {
+        "id": 806,
+        "name": "שמות רחובות",
+        "geometryType": "esriGeometryPolyline",
+        "features": 8709,
+        "fields": [
+          "t_rechov",
+          "shem_angli",
+          "t_sug"
+        ],
+        "etag": "\"1798172506\""
+      }
+    }
+  },
+  "counts": {
+    "zones": 633,
+    "boundary": 1,
+    "dockless": 2,
+    "no-ride": 39,
+    "station-zone": 17,
+    "no-park:area": 14,
+    "no-park:spot": 517,
+    "low-speed": 43,
+    "pads": 602,
+    "pads:station": 590,
+    "pads:dockless": 12,
+    "pads:address": 594,
+    "pads:addressEn": 594,
+    "cells": 924,
+    "points": 576,
+    "points:badge": 531,
+    "points:label": 53,
+    "raw870:station-zone": 16,
+    "raw870:no-park-area": 17
+  },
+  "enforcement": {
+    "CityLimits": 1,
+    "ParkingLimit": 704,
+    "RidingRestriction:noElectricBikes": 43,
+    "RidingRestriction:speedLimit15": 46,
+    "Station": 924
+  },
+  "areas_m2": {
+    "boundary": 57132037,
+    "dockless": 40972426,
+    "no-ride": 995149,
+    "station-zone": 14894676,
+    "no-park:area": 244339,
+    "no-park:spot": 1532598,
+    "low-speed": 446028
+  },
+  "excludedRideFeatures": [],
+  "dockless": {
+    "production": {
+      "file": "production-parking-limits.json",
+      "fetchedAt": "2026-10-01T17:45:59Z",
+      "sha256": "c834ecda6673134c316d64121b8cfdc484729362299376c1b708bdbec91624cc",
+      "districtsSubtracted": 22
+    },
+    "sampleM": 100,
+    "samples": 4090,
+    "insideProductionDistricts": 1,
+    "insideSmallLimits": {
+      "limited": 153,
+      "institution": 16
+    }
+  },
+  "addressesEn": {
+    "coverage_pct": 98.8,
+    "how": {
+      "street": 562,
+      "override": 56,
+      "kind-prefix": 5,
+      "street-names": 1,
+      "unnamed street (a city code, with no English)": 8
+    },
+    "overrides": 21,
+    "codeStreetOnly": [
+      [
+        "pad-37156474bb",
+        "3335 2"
+      ],
+      [
+        "pad-9bf496cb8c",
+        "4870 4א"
+      ],
+      [
+        "pad-a8859656d0",
+        "1285 9"
+      ],
+      [
+        "pad-bdcac7d9f8",
+        "2449 2"
+      ],
+      [
+        "pad-c5cb74c041",
+        "2457 2"
+      ],
+      [
+        "pad-de60185ff0",
+        "2184 1"
+      ],
+      [
+        "pad-ecd0ace7ac",
+        "2457 2"
+      ]
+    ],
+    "unresolved": [
+      [
+        "1285 3א",
+        "unnamed street (a city code, with no English)",
+        1
+      ],
+      [
+        "1285 5",
+        "unnamed street (a city code, with no English)",
+        3
+      ],
+      [
+        "1285 9",
+        "unnamed street (a city code, with no English)",
+        1
+      ],
+      [
+        "2184 1",
+        "unnamed street (a city code, with no English)",
+        3
+      ],
+      [
+        "2449 2",
+        "unnamed street (a city code, with no English)",
+        1
+      ],
+      [
+        "2457 2",
+        "unnamed street (a city code, with no English)",
+        2
+      ],
+      [
+        "3335 2",
+        "unnamed street (a city code, with no English)",
+        2
+      ],
+      [
+        "4870 4א",
+        "unnamed street (a city code, with no English)",
+        1
+      ]
+    ]
+  },
+  "params": {
+    "sliverM2": 20,
+    "crackWidthM": 6,
+    "simplifyDeg": 0.00001,
+    "precision": 6,
+    "padEpsM": 10,
+    "padMinPoints": 2,
+    "maxAddressesPerPad": 3,
+    "padMergeM": 18,
+    "padMergeMaxSpreadM": 20,
+    "labelMinAreaM2": 5000,
+    "noRideWins": true,
+    "badgeMergeM": 25
+  },
+  "gateThresholds": {
+    "countDrift": 0.25,
+    "bbox": [
+      34.72,
+      32.02,
+      34.87,
+      32.16
+    ],
+    "boundaryKm2": [
+      50,
+      65
+    ],
+    "maxUnknownRideCodes": 2,
+    "pads": [
+      400,
+      900
+    ],
+    "maxZonesGzipBytes": 400000,
+    "englishFloor": 0.9,
+    "englishCoverage": 0.98,
+    "docklessKm2": [
+      30,
+      45
+    ],
+    "docklessSampleM": 100,
+    "docklessInProduction": 0.005,
+    "noParkAreaDrift": 0.1,
+    "idChurn": 0.05,
+    "boundaryAreaDrift": 0.001
+  },
+  "gates": [
+    {
+      "name": "resolve:boundary",
+      "ok": true,
+      "detail": {
+        "name": "גבול העיר",
+        "hits": [
+          {
+            "id": 890,
+            "geometryType": "esriGeometryPolygon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "resolve:rides",
+      "ok": true,
+      "detail": {
+        "name": "אזור מוגבל נסיעה וממותן תנועה לכלים שיתופיים",
+        "hits": [
+          {
+            "id": 995,
+            "geometryType": "esriGeometryPolygon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "resolve:noPark",
+      "ok": true,
+      "detail": {
+        "name": "אזור מוגבל חניה לכלים שיתופיים זעירים",
+        "hits": [
+          {
+            "id": 870,
+            "geometryType": "esriGeometryPolygon"
+          }
+        ]
+      }
+    },
+    {
+      "name": "resolve:cells",
+      "ok": true,
+      "detail": {
+        "name": "תאי חניה לכלים זעירים",
+        "hits": [
+          {
+            "id": 860,
+            "geometryType": "esriGeometryPoint"
+          }
+        ]
+      }
+    },
+    {
+      "name": "resolve:streets",
+      "ok": true,
+      "detail": {
+        "name": "צירי רחוב",
+        "hits": [
+          {
+            "id": 507,
+            "geometryType": "esriGeometryPolyline"
+          }
+        ]
+      }
+    },
+    {
+      "name": "resolve:streetNames",
+      "ok": true,
+      "detail": {
+        "name": "שמות רחובות",
+        "hits": [
+          {
+            "id": 806,
+            "geometryType": "esriGeometryPolyline"
+          }
+        ]
+      }
+    },
+    {
+      "name": "complete:boundary",
+      "ok": true,
+      "detail": {
+        "got": 1,
+        "count": 1,
+        "exceeded": false
+      }
+    },
+    {
+      "name": "complete:rides",
+      "ok": true,
+      "detail": {
+        "got": 89,
+        "count": 89,
+        "exceeded": false
+      }
+    },
+    {
+      "name": "complete:noPark",
+      "ok": true,
+      "detail": {
+        "got": 730,
+        "count": 730,
+        "exceeded": false
+      }
+    },
+    {
+      "name": "complete:cells",
+      "ok": true,
+      "detail": {
+        "got": 924,
+        "count": 924,
+        "exceeded": false
+      }
+    },
+    {
+      "name": "fields:streets",
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "oid": "oid_rechov"
+      }
+    },
+    {
+      "name": "complete:streets",
+      "ok": true,
+      "detail": {
+        "got": 8874,
+        "count": 8874,
+        "exceeded": false
+      }
+    },
+    {
+      "name": "fields:streetNames",
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "oid": "oid_rechov"
+      }
+    },
+    {
+      "name": "complete:streetNames",
+      "ok": true,
+      "detail": {
+        "got": 8709,
+        "count": 8709,
+        "exceeded": false
+      }
+    },
+    {
+      "name": "count:boundary",
+      "ok": true,
+      "detail": {
+        "n": 1,
+        "expected": 1,
+        "against": "previous manifest"
+      }
+    },
+    {
+      "name": "geometryType:boundary",
+      "ok": true,
+      "detail": [
+        "Polygon"
+      ]
+    },
+    {
+      "name": "bbox:boundary",
+      "ok": true,
+      "detail": [
+        34.7391,
+        32.0293,
+        34.8523,
+        32.147
+      ]
+    },
+    {
+      "name": "count:rides",
+      "ok": true,
+      "detail": {
+        "n": 89,
+        "expected": 89,
+        "against": "previous manifest"
+      }
+    },
+    {
+      "name": "geometryType:rides",
+      "ok": true,
+      "detail": [
+        "Polygon",
+        "MultiPolygon"
+      ]
+    },
+    {
+      "name": "bbox:rides",
+      "ok": true,
+      "detail": [
+        34.7444,
+        32.0328,
+        34.825,
+        32.1451
+      ]
+    },
+    {
+      "name": "count:noPark",
+      "ok": true,
+      "detail": {
+        "n": 730,
+        "expected": 730,
+        "against": "previous manifest"
+      }
+    },
+    {
+      "name": "geometryType:noPark",
+      "ok": true,
+      "detail": [
+        "Polygon",
+        "MultiPolygon"
+      ]
+    },
+    {
+      "name": "bbox:noPark",
+      "ok": true,
+      "detail": [
+        34.7439,
+        32.0294,
+        34.8448,
+        32.1447
+      ]
+    },
+    {
+      "name": "count:cells",
+      "ok": true,
+      "detail": {
+        "n": 924,
+        "expected": 920,
+        "against": "previous manifest"
+      }
+    },
+    {
+      "name": "geometryType:cells",
+      "ok": true,
+      "detail": [
+        "Point"
+      ]
+    },
+    {
+      "name": "bbox:cells",
+      "ok": true,
+      "detail": [
+        34.7492,
+        32.034,
+        34.8433,
+        32.1434
+      ]
+    },
+    {
+      "name": "count:streets",
+      "ok": true,
+      "detail": {
+        "n": 8874,
+        "expected": 8874,
+        "against": "previous manifest"
+      }
+    },
+    {
+      "name": "count:streetNames",
+      "ok": true,
+      "detail": {
+        "n": 8709,
+        "expected": 8709,
+        "against": "previous manifest"
+      }
+    },
+    {
+      "name": "rides:codes",
+      "ok": true,
+      "detail": {
+        "codes": {
+          "1": 43,
+          "2": 46
+        },
+        "leftOut": 0,
+        "max": 2
+      }
+    },
+    {
+      "name": "soft:rideCodes",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "unreviewed": [],
+        "reviewed": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "name": "boundary:area",
+      "ok": true,
+      "detail": "57.13 km²"
+    },
+    {
+      "name": "resolve:productionZones",
+      "ok": true,
+      "detail": {
+        "file": "metrofun-zones/pipeline/production-parking-limits.json",
+        "fetchedAt": "2026-10-01T17:45:59Z",
+        "districts": 22,
+        "small": 1021
+      }
+    },
+    {
+      "name": "dockless:area",
+      "ok": true,
+      "detail": {
+        "km2": 40.97,
+        "range": [
+          30,
+          45
+        ]
+      }
+    },
+    {
+      "name": "dockless:productionParkingLimits",
+      "ok": true,
+      "detail": {
+        "samples": 4090,
+        "insideDistricts": 1,
+        "max": 20.5,
+        "byDistrict": {
+          "Limited Parking Area 722": 1
+        }
+      }
+    },
+    {
+      "name": "soft:docklessReferencePoints",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "wrong": []
+      }
+    },
+    {
+      "name": "enforce:uniqueIds",
+      "ok": true,
+      "detail": {
+        "ids": 1718,
+        "unique": 1718
+      }
+    },
+    {
+      "name": "enforce:everyCellHasItsPad",
+      "ok": true,
+      "detail": {
+        "stations": 924,
+        "cells": 924,
+        "withoutPad": []
+      }
+    },
+    {
+      "name": "enforce:everyRulePresent",
+      "ok": true,
+      "detail": {
+        "CityLimits": 1,
+        "ParkingLimit": 704,
+        "RidingRestriction:noElectricBikes": 43,
+        "RidingRestriction:speedLimit15": 46,
+        "Station": 924
+      }
+    },
+    {
+      "name": "soft:enforceHoles",
+      "ok": false,
+      "soft": true,
+      "detail": [
+        "995-2/1"
+      ]
+    },
+    {
+      "name": "soft:enforceUniqueId",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "withoutUniqueId": 0
+      }
+    },
+    {
+      "name": "out:kinds",
+      "ok": true,
+      "detail": [
+        "boundary",
+        "dockless",
+        "no-ride",
+        "station-zone",
+        "no-park:area",
+        "no-park:spot",
+        "low-speed"
+      ]
+    },
+    {
+      "name": "out:everyKindPresent",
+      "ok": true,
+      "detail": {
+        "dockless": 2,
+        "noRide": 39,
+        "stationZone": 17,
+        "noParkArea": 14,
+        "noParkSpot": 517,
+        "lowSpeed": 43
+      }
+    },
+    {
+      "name": "out:bbox",
+      "ok": true,
+      "detail": [
+        34.7391,
+        32.0293,
+        34.8523,
+        32.147
+      ]
+    },
+    {
+      "name": "out:noCrossings",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "out:noPadInRed",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "out:uniqueIds",
+      "ok": true,
+      "detail": {
+        "ids": 1811,
+        "unique": 1811
+      }
+    },
+    {
+      "name": "out:pads",
+      "ok": true,
+      "detail": 602
+    },
+    {
+      "name": "soft:touchingPads",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "within_m": 18,
+        "pairs": []
+      }
+    },
+    {
+      "name": "soft:padSpread",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "max_m": 20,
+        "pads": []
+      }
+    },
+    {
+      "name": "out:englishIsEnglish",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "out:englishFloor",
+      "ok": true,
+      "detail": {
+        "coverage_pct": 98.8,
+        "pads": 601,
+        "english": 594,
+        "floor_pct": 90
+      }
+    },
+    {
+      "name": "soft:englishAddresses",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "coverage_pct": 98.8,
+        "pads": 601,
+        "english": 594,
+        "target_pct": 98,
+        "unnamedFirst": [
+          [
+            "pad-37156474bb",
+            "3335 2"
+          ],
+          [
+            "pad-9bf496cb8c",
+            "4870 4א"
+          ],
+          [
+            "pad-a8859656d0",
+            "1285 9"
+          ],
+          [
+            "pad-bdcac7d9f8",
+            "2449 2"
+          ],
+          [
+            "pad-c5cb74c041",
+            "2457 2"
+          ],
+          [
+            "pad-de60185ff0",
+            "2184 1"
+          ],
+          [
+            "pad-ecd0ace7ac",
+            "2457 2"
+          ]
+        ],
+        "unresolved": [
+          [
+            "1285 3א",
+            "unnamed street (a city code, with no English)",
+            1
+          ],
+          [
+            "1285 5",
+            "unnamed street (a city code, with no English)",
+            3
+          ],
+          [
+            "1285 9",
+            "unnamed street (a city code, with no English)",
+            1
+          ],
+          [
+            "2184 1",
+            "unnamed street (a city code, with no English)",
+            3
+          ],
+          [
+            "2449 2",
+            "unnamed street (a city code, with no English)",
+            1
+          ],
+          [
+            "2457 2",
+            "unnamed street (a city code, with no English)",
+            2
+          ],
+          [
+            "3335 2",
+            "unnamed street (a city code, with no English)",
+            2
+          ],
+          [
+            "4870 4א",
+            "unnamed street (a city code, with no English)",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "soft:overridesUsed",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "unused": []
+      }
+    },
+    {
+      "name": "out:zonesSize",
+      "ok": true,
+      "detail": {
+        "bytes": 360738,
+        "gzip": 80779
+      }
+    },
+    {
+      "name": "soft:noParkArea",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "now": 16671613,
+        "then": 16671613
+      }
+    },
+    {
+      "name": "soft:boundaryArea",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "now": 57132037,
+        "then": 57132037
+      }
+    },
+    {
+      "name": "soft:idChurn",
+      "ok": true,
+      "soft": true,
+      "detail": {
+        "appeared_or_gone": 0,
+        "of": 633
+      }
+    }
+  ],
+  "files": {
+    "tlv-zones.json": {
+      "features": 633,
+      "vertices": 12255,
+      "bytes": 360738,
+      "gzip": 80779
+    },
+    "tlv-pads.json": {
+      "features": 602,
+      "bytes": 148456,
+      "gzip": 21158
+    },
+    "tlv-zone-points.json": {
+      "features": 576,
+      "bytes": 103534,
+      "gzip": 9793
+    },
+    "tlv-enforcement.json": {
+      "features": 1718,
+      "bytes": 1482746,
+      "gzip": 460170
+    }
+  },
+  "elapsedMs": 29790
+}
