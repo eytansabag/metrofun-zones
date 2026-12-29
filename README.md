@@ -33,6 +33,28 @@ The map groups about 900 parking spots into about 600 pins. A server must not ch
 
 Zones are as the city published them: never merged, simplified or clipped. A polygon can have a hole (one no-riding zone did on 24 Dec 2026), so test the inner rings too. `uniqueId` is the city's own id, so use it as the key. The feature `id` (`uniqueId/part`) is unique for zones.
 
+## Every city: `v2/`
+
+Three fixed addresses, replaced only when something changed. `v1/` stays as it is.
+
+| Path | What it is |
+|---|---|
+| `v2/enforcement.json` | For a server. The same features as `tlv-enforcement.json`, for every city that publishes its own data, each with its `city`. The first line holds `version`, `count`, `cities` and `counts` per city and type |
+| `v2/cities.json` | For a map. Per city: `rule` (`dockless-outside-limits` or `stations-only`), outline, zones, grouped pins and `source` |
+| `v2/manifest.json` | `version`, the size and sha256 of both files, and per city `state`, `asOf`, counts and problems |
+
+How a server should read `v2/enforcement.json`, once a day:
+
+1. If `version` is the one already loaded, stop.
+2. If the download is not valid JSON, or `features` does not hold exactly `count` items, stop and keep what is there.
+3. Compare `counts` with what the last import loaded. If any type in a city falls by more than 15%, stop and keep what is there.
+4. Mark every zone and station this import creates with its city. Later runs replace, by feature `id`, only zones marked with a city in `cities`. A zone that merely crosses into the city is not that city's zone.
+5. Add or update stations by `uniqueId`. Switch off only stations this import added earlier that are no longer in the file. Never touch a station a person added.
+6. A polygon can have holes: read every ring.
+7. The first time, do a dry run: write what would be added, changed and switched off, and have a person check it.
+
+`source: city-gis` means the city's own data. `source: server` means the city has no data feed yet, so the list is Metrofun's own. Each city stands alone: when one source fails or loses more than 15% of its list, that city keeps its last good part (`kept-last-good`) and the rest still update.
+
 ## How it runs
 
 `.github/workflows/zones.yml` runs `tools/run.mjs`: it fetches the city's layers by name, builds, checks, and publishes to the `gh-pages` branch. If the city's server fails it retries for about 12 minutes. A failed check opens an issue here, and the next good run closes it.

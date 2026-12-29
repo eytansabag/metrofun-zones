@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "zones": "node fetch-tlv-zones.mjs",
-    "test": "node --test test/pads.test.mjs test/addresses-en.test.mjs test/enforcement.test.mjs"
+    "test": "node --test test/pads.test.mjs test/addresses-en.test.mjs test/enforcement.test.mjs test/cities.test.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -97,10 +97,12 @@ jobs:
           fi
           # A data gate needs a person now. The city's server being down needs
           # one only once no run has worked for a day.
-          stale=$(node -p "const s=JSON.parse(require('fs').readFileSync('site/v1/status.json'));!s.lastGoodCheckAt||Date.now()-Date.parse(s.lastGoodCheckAt)>864e5?1:0")
+          stale=$(node -p "const s=JSON.parse(require('fs').readFileSync('site/v1/status.json'));[s.lastGoodCheckAt,...Object.values(s.v2?.cities||{}).map(c=>c.lastFreshAt)].some(t=>!t||Date.now()-Date.parse(t)>864e5)?1:0")
           if [ "$CODE" = 1 ] || [ "$stale" = 1 ]; then
             if [ -z "$open" ]; then
               gh issue create --title 'Zones feed: the last run did not publish' --body "The last good version is still live, so riders see correct zones from that day. $(cat site/v1/status.json) $RUN_URL"
             fi
           fi
+          # One city resting on yesterday's list is not a failed run.
+          if [ "$CODE" = 3 ]; then exit 0; fi
           exit "$CODE"

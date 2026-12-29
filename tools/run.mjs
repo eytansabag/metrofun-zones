@@ -6,17 +6,19 @@
  *   2. start from the live version, so the gates compare against what riders have;
  *   3. fetch the city's layers and build, retrying when the city's server failed;
  *   4. publish, only if every hard gate passed and something changed;
- *   5. write v1/status.json either way.
+ *   5. put every city together in v2/ (tools/cities.mjs);
+ *   6. write v1/status.json either way.
  *
  * Exit 0: healthy (published, or nothing new). 1: a data gate failed, a person
- * should look. 2: the city's server could not be read. In both failures the
- * last good version stays live, untouched.
+ * should look. 2: the city's server could not be read. 3: a city in
+ * v2/ is not fresh. In every failure the last good version stays live.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { publishCities } from './cities.mjs';
 import { VERSION_FILES, readJson, sha256, writeJson } from './lib.mjs';
 import { publish } from './publish.mjs';
 
@@ -80,8 +82,16 @@ async function main() {
   }
 
   const result = outcome.kind === 'ok' ? publish(build, site) : { changed: false, version: live?.version ?? null };
-  const checkedAt = new Date().toISOString();
   const previous = readJson(path.join(site, 'v1', 'status.json'), {});
+  let everyCity;
+  try {
+    everyCity = publishCities({ root: ROOT, site, tlv: outcome.kind === 'ok' ? build : null, acceptCounts: process.argv.includes('--accept-counts'), before: previous.v2 });
+  } catch (error) {
+    // v1 must never wait for v2.
+    console.error(error);
+    everyCity = { ...previous.v2, ok: false };
+  }
+  const checkedAt = new Date().toISOString();
   writeJson(path.join(site, 'v1', 'status.json'), {
     result: outcome.kind === 'ok' ? (result.changed ? 'published' : 'unchanged') : outcome.kind === 'data' ? 'data-gate-failed' : 'source-unavailable',
     checkedAt,
@@ -89,11 +99,12 @@ async function main() {
     liveVersion: result.version,
     tries,
     failedGates: outcome.gates ?? [],
+    v2: everyCity,
   });
   fs.writeFileSync(path.join(site, '.nojekyll'), '');
   fs.copyFileSync(path.join(ROOT, 'index.html'), path.join(site, 'index.html'));
   console.log(`\n${outcome.kind}: live version ${result.version ?? '(none)'}${result.changed ? ' (new)' : ''}`);
-  process.exitCode = outcome.kind === 'ok' ? 0 : outcome.kind === 'data' ? 1 : 2;
+  process.exitCode = outcome.kind === 'ok' ? (everyCity.ok ? 0 : 3) : outcome.kind === 'data' ? 1 : 2;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
