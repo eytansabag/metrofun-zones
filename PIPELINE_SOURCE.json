@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "ec08a940e17bf4e95a119a34a85b34cec0d9d8e5",
+  "sourceCommit": "a6d73ffbe9077780e29607ae5e450e1304130b68",
   "files": {
     "address-overrides-en.json": {
       "sha256": "5ac4858d99d9e90afe4cc503cf3bfe1c26449e96097ee5390fb3001f59f048e8",
@@ -10,8 +10,8 @@
       "sourceSha256": "21d8ac14260af38a18fe8889d7428dbda746d8adc54f02871b3caf92ab33107e"
     },
     "build-cities.mjs": {
-      "sha256": "4ec78a3db40749853111ea3577aceaf09038ada0c2b75b3adf7145285b10351b",
-      "sourceSha256": "9a2b5820048cf819ec50f3c9806d18d97559b1c4fbee5ad4749137a131b7436c"
+      "sha256": "19b6c4e8b3d8187e9f98dc492e13e1b59b8284c33efdce8be7551580d154016f",
+      "sourceSha256": "46903eb1c0fdcb8eb7ff8a6af6ff8d5dad3c991a45f891b399ded277354dd83d"
     },
     "cities/config.mjs": {
       "sha256": "0ea70bdb27bce685d528a27dd716fb3e9fc100842e8ab78a5d79ff11b9110b33",
@@ -58,8 +58,8 @@
       "sourceSha256": "c1d32c1529c9766355c9223fb638e1061a8ab7cc0b1b2fab71a97dc3e938689d"
     },
     "test/cities.test.mjs": {
-      "sha256": "7995087dd9e99ed03ccf5fa1acaae956a4f5d4a26943a8525dea35d0dd8cc71d",
-      "sourceSha256": "7995087dd9e99ed03ccf5fa1acaae956a4f5d4a26943a8525dea35d0dd8cc71d"
+      "sha256": "f23f0a158a869e90a3cb5ee4c646392936bf092e642bdcb737e64f781ca978e4",
+      "sourceSha256": "f23f0a158a869e90a3cb5ee4c646392936bf092e642bdcb737e64f781ca978e4"
     },
     "test/enforcement.test.mjs": {
       "sha256": "7dc7700652600cea5740d10a91982d82e30c9fa2d9f6319139ba8424c0cdcc03",

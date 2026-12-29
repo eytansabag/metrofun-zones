@@ -113,6 +113,20 @@ export function ruleOf(city, zones) {
   return covered >= 0.98 * cityArea ? 'stations-only' : 'dockless-outside-limits';
 }
 
+export function schoolZones(serverZones, outline, zones) {
+  const areas = zones.filter((z) => ['no-park', 'station-zone'].includes(z.properties.kind));
+  return serverZones
+    .filter((z) => z.type === 'ParkingLimit' && /^Institution\b/.test(z.name))
+    .map((z) => turf.polygon(z.rings.map((ring) => ring.map(r6))))
+    .filter((f) => {
+      const corners = f.geometry.coordinates[0];
+      if (!inGeometry(turf.centroid(f).geometry.coordinates, outline)) return false;
+      return !areas.some((a) => corners.every((c) => inGeometry(c, a.geometry)));
+    })
+    .map((f) => ({ type: 'Feature', id: hash(`school|${JSON.stringify(f.geometry.coordinates)}`, 12), properties: { kind: 'no-park', scope: 'spot', reason: 'school', from: 'server', area_m2: Math.round(turf.area(f)) }, geometry: f.geometry }))
+    .sort(byId);
+}
+
 export function checkPart(part, previous, { minStations = 1, acceptCounts = false } = {}) {
   const problems = [];
   if (part.counts.spots < minStations && !acceptCounts) problems.push(`${part.counts.spots} spots, expected at least ${minStations}`);
@@ -213,6 +227,13 @@ export function buildCities({ cities = CITIES, tlvDir, servers, previous, now, a
       if (city.source === 'city-gis') {
         if (!tlvDir) throw new Error('no city build was given');
         made = telAvivPart(city, tlvDir);
+        const server = servers[city.app];
+        const isSchool = (z) => z.properties.reason === 'school';
+
+        const schools = !server ? [] : server instanceof Error ? (last?.part.zones ?? []).filter(isSchool) : schoolZones(server.zones, made.part.outline, made.part.zones);
+        made.part.zones = [...made.part.zones, ...schools];
+        made.part.counts.zones += schools.length;
+        made.part.counts.schools = schools.length;
       } else {
         const ctx = byApp.get(city.app);
         if (!ctx) throw servers[city.app] ?? new Error('the server was not read');

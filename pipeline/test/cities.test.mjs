@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-import { buildCities, checkPart, groupStations, readPrevious, ruleOf, writeBuild } from '../build-cities.mjs';
+import { buildCities, checkPart, groupStations, readPrevious, ruleOf, schoolZones, writeBuild } from '../build-cities.mjs';
 import { parseServer } from '../server-source.mjs';
 
 const NOW = '2026-12-28T22:00:00.000Z';
@@ -111,4 +111,12 @@ test('Tel Aviv files that are not the checked ones are refused', () => {
   fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify({ version: '0'.repeat(16), gates: [{ name: 'g', ok: true }] }));
   const r = buildCities({ cities: [{ id: 'tlv', app: 'a', source: 'city-gis' }], tlvDir: dir, servers: {}, now: NOW });
   assert.match(r.report[0].problems[0], /not the ones that were checked/);
+});
+
+test('a school circle is drawn once: not inside an area that is already closed, not outside the city', () => {
+  const zone = (name, rings, type = 'ParkingLimit') => ({ name, type, rings });
+  const closed = { properties: { kind: 'no-park' }, geometry: { type: 'Polygon', coordinates: square(34.8, 32, 0.01) } };
+  const outline = { type: 'Polygon', coordinates: square(34.7, 31.9, 0.2) };
+  const got = schoolZones([zone('Institution at a', square(34.85, 32.05, 0.0005)), zone('Institution at b', square(34.802, 32.002, 0.0005)), zone('Institution at c', square(35.5, 32, 0.0005)), zone('Limited', square(34.86, 32.05, 0.0005))], outline, [closed]);
+  assert.deepEqual(got.map((f) => [f.properties.reason, f.geometry.coordinates[0][0]]), [['school', [34.85, 32.05]]]);
 });
