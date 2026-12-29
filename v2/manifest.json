@@ -1,0 +1,106 @@
+{
+  "schema": 2,
+  "version": "d7ac09b0000dc152",
+  "generatedAt": "2026-12-29T16:25:27.347Z",
+  "credit": "Zone data: Tel Aviv-Yafo Municipality (open data)",
+  "cities": [
+    {
+      "id": "tel-aviv",
+      "source": "city-gis",
+      "state": "fresh",
+      "asOf": "2026-12-25T07:03:39.717Z",
+      "counts": {
+        "spots": 924,
+        "pins": 602,
+        "zones": 632,
+        "rules": {
+          "CityLimits": 1,
+          "ParkingLimit": 704,
+          "RidingRestriction": 89,
+          "Station": 924
+        }
+      },
+      "problems": []
+    },
+    {
+      "id": "ramat-gan",
+      "source": "server",
+      "state": "fresh",
+      "asOf": "2026-12-29T16:25:27.347Z",
+      "counts": {
+        "spots": 129,
+        "pins": 127,
+        "zones": 7
+      },
+      "problems": []
+    },
+    {
+      "id": "givatayim",
+      "source": "server",
+      "state": "not-live-yet",
+      "asOf": null,
+      "counts": null,
+      "problems": [
+        "0 spots, expected at least 100"
+      ]
+    },
+    {
+      "id": "herzliya",
+      "source": "server",
+      "state": "fresh",
+      "asOf": "2026-12-29T16:25:27.347Z",
+      "counts": {
+        "spots": 35,
+        "pins": 35,
+        "zones": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "raanana",
+      "source": "server",
+      "state": "fresh",
+      "asOf": "2026-12-29T16:25:27.347Z",
+      "counts": {
+        "spots": 2,
+        "pins": 2,
+        "zones": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "jerusalem",
+      "source": "server",
+      "state": "fresh",
+      "asOf": "2026-12-29T16:25:27.347Z",
+      "counts": {
+        "spots": 121,
+        "pins": 121,
+        "zones": 0
+      },
+      "problems": [],
+      "notes": [
+        "RestrictedSpeedArea \"JERUSALEM\" 25 km/h"
+      ]
+    }
+  ],
+  "unassignedStations": [
+    519,
+    501,
+    950,
+    513,
+    43211,
+    123,
+    1234
+  ],
+  "files": {
+    "cities.json": {
+      "bytes": 682521,
+      "sha256": "75bd78a5d5c0ece65a69b21b663ca0afc18999d5245dd5d61b7cda9650e13d46"
+    },
+    "enforcement.json": {
+      "bytes": 1513840,
+      "sha256": "7cbbbf8d8a2fa31c16bea350f593e13df81a540e4f9de6c5cd2004bf65b7d52b"
+    }
+  }
+}
