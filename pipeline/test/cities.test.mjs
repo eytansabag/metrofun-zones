@@ -120,3 +120,9 @@ test('a school circle is drawn once: not inside an area that is already closed, 
   const got = schoolZones([zone('Institution at a', square(34.85, 32.05, 0.0005)), zone('Institution at b', square(34.802, 32.002, 0.0005)), zone('Institution at c', square(35.5, 32, 0.0005)), zone('Limited', square(34.86, 32.05, 0.0005))], outline, [closed]);
   assert.deepEqual(got.map((f) => [f.properties.reason, f.geometry.coordinates[0][0]]), [['school', [34.85, 32.05]]]);
 });
+
+test('a new city whose line is up but whose stations are not is reported, not hidden as "not live yet"', () => {
+  const zones = [...generalData.zones, { name: 'SOON', type: 'CityLimits', polygon: { points: points(square(35.3, 32, 0.1)) } }];
+  const r = run({ a: parseServer({ map: { stations: [...row(20, 34.81, 32.02), ...row(1, 35.05, 32.05, 500)] }, generalData: { zones } }), b });
+  assert.equal(states(r).soon, 'missing');
+});

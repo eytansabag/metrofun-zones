@@ -223,6 +223,7 @@ export function buildCities({ cities = CITIES, tlvDir, servers, previous, now, a
     const last = previous?.parts.get(city.id) ?? null;
     let problems = [];
     let made = null;
+    let onServer = false;
     try {
       if (city.source === 'city-gis') {
         if (!tlvDir) throw new Error('no city build was given');
@@ -238,6 +239,7 @@ export function buildCities({ cities = CITIES, tlvDir, servers, previous, now, a
         const ctx = byApp.get(city.app);
         if (!ctx) throw servers[city.app] ?? new Error('the server was not read');
         const known = ctx.local.get(city.id);
+        onServer = known.fromServer;
         const others = [...ctx.local.values()].filter((c) => c.id !== city.id);
 
         const own = ctx.server.zones.filter((z) => {
@@ -257,7 +259,7 @@ export function buildCities({ cities = CITIES, tlvDir, servers, previous, now, a
       parts.push(use.part);
       enforcement.push(...use.enforcement);
     }
-    report.push({ id: city.id, source: city.source, state: ok ? 'fresh' : use ? 'kept-last-good' : city.notLive ? 'not-live-yet' : 'missing', asOf: use?.asOf ?? null, counts: use?.part.counts ?? null, problems, ...(made?.notes?.length ? { notes: made.notes } : {}) });
+    report.push({ id: city.id, source: city.source, state: ok ? 'fresh' : use ? 'kept-last-good' : city.notLive && !onServer ? 'not-live-yet' : 'missing', asOf: use?.asOf ?? null, counts: use?.part.counts ?? null, problems, ...(made?.notes?.length ? { notes: made.notes } : {}) });
   }
   return { parts, enforcement, report, unassigned };
 }

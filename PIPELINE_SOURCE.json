@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "a6d73ffbe9077780e29607ae5e450e1304130b68",
+  "sourceCommit": "cf425f79bbd696571b10fbba81a113367259b027",
   "files": {
     "address-overrides-en.json": {
       "sha256": "5ac4858d99d9e90afe4cc503cf3bfe1c26449e96097ee5390fb3001f59f048e8",
@@ -10,12 +10,12 @@
       "sourceSha256": "21d8ac14260af38a18fe8889d7428dbda746d8adc54f02871b3caf92ab33107e"
     },
     "build-cities.mjs": {
-      "sha256": "19b6c4e8b3d8187e9f98dc492e13e1b59b8284c33efdce8be7551580d154016f",
-      "sourceSha256": "46903eb1c0fdcb8eb7ff8a6af6ff8d5dad3c991a45f891b399ded277354dd83d"
+      "sha256": "1f053eb6540a4acf2d2b8f35c4de6d5313f015c07cf72fa23fdc144010ed5210",
+      "sourceSha256": "c4ff86e666931e0b7922e07e6c459a62228b898e2f815ed678b2a9020f0bfef1"
     },
     "cities/config.mjs": {
-      "sha256": "0ea70bdb27bce685d528a27dd716fb3e9fc100842e8ab78a5d79ff11b9110b33",
-      "sourceSha256": "3cd51b43c57493c74190c297a159df2c29ef2674ffe68c096b8b885ffdbf7c64"
+      "sha256": "17823a7e44848c52a6e0b2f196888fada52ad4b599e4830dfc7fa73b74c8ea75",
+      "sourceSha256": "9ac5463059d91499b6302d4c84ab575c9e2f4191886dda9976a85399676274d1"
     },
     "cities/herzliya-area.json": {
       "sha256": "61d824350762b1ce84a08d4a6c680228984012f38dd0960599865bc43feea76d",
@@ -58,8 +58,8 @@
       "sourceSha256": "c1d32c1529c9766355c9223fb638e1061a8ab7cc0b1b2fab71a97dc3e938689d"
     },
     "test/cities.test.mjs": {
-      "sha256": "f23f0a158a869e90a3cb5ee4c646392936bf092e642bdcb737e64f781ca978e4",
-      "sourceSha256": "f23f0a158a869e90a3cb5ee4c646392936bf092e642bdcb737e64f781ca978e4"
+      "sha256": "daa7685042b96b793dfba062106e22d91ccdce12ae3aa27a59f9b335f2362f11",
+      "sourceSha256": "daa7685042b96b793dfba062106e22d91ccdce12ae3aa27a59f9b335f2362f11"
     },
     "test/enforcement.test.mjs": {
       "sha256": "7dc7700652600cea5740d10a91982d82e30c9fa2d9f6319139ba8424c0cdcc03",
