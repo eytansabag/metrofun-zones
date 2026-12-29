@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version": "d7ac09b0000dc152",
-  "generatedAt": "2026-12-29T16:25:27.347Z",
+  "version": "6f989c8c6a7d62df",
+  "generatedAt": "2026-12-29T16:31:21.290Z",
   "credit": "Zone data: Tel Aviv-Yafo Municipality (open data)",
   "cities": [
     {
@@ -12,13 +12,14 @@
       "counts": {
         "spots": 924,
         "pins": 602,
-        "zones": 632,
+        "zones": 740,
         "rules": {
           "CityLimits": 1,
           "ParkingLimit": 704,
           "RidingRestriction": 89,
           "Station": 924
-        }
+        },
+        "schools": 108
       },
       "problems": []
     },
@@ -26,7 +27,7 @@
       "id": "ramat-gan",
       "source": "server",
       "state": "fresh",
-      "asOf": "2026-12-29T16:25:27.347Z",
+      "asOf": "2026-12-29T16:31:21.290Z",
       "counts": {
         "spots": 129,
         "pins": 127,
@@ -48,7 +49,7 @@
       "id": "herzliya",
       "source": "server",
       "state": "fresh",
-      "asOf": "2026-12-29T16:25:27.347Z",
+      "asOf": "2026-12-29T16:31:21.290Z",
       "counts": {
         "spots": 35,
         "pins": 35,
@@ -60,7 +61,7 @@
       "id": "raanana",
       "source": "server",
       "state": "fresh",
-      "asOf": "2026-12-29T16:25:27.347Z",
+      "asOf": "2026-12-29T16:31:21.290Z",
       "counts": {
         "spots": 2,
         "pins": 2,
@@ -72,7 +73,7 @@
       "id": "jerusalem",
       "source": "server",
       "state": "fresh",
-      "asOf": "2026-12-29T16:25:27.347Z",
+      "asOf": "2026-12-29T16:31:21.290Z",
       "counts": {
         "spots": 121,
         "pins": 121,
@@ -95,12 +96,12 @@
   ],
   "files": {
     "cities.json": {
-      "bytes": 682521,
-      "sha256": "75bd78a5d5c0ece65a69b21b663ca0afc18999d5245dd5d61b7cda9650e13d46"
+      "bytes": 732874,
+      "sha256": "47e22209de8f79018e4586ad5be8b7ed524f385b9649dfcadadecc64a8995a9e"
     },
     "enforcement.json": {
       "bytes": 1513840,
-      "sha256": "7cbbbf8d8a2fa31c16bea350f593e13df81a540e4f9de6c5cd2004bf65b7d52b"
+      "sha256": "7ebf130e412825c02855df3594d8dda666db5e12d46bc7d4aab0b490cb5c6674"
     }
   }
 }

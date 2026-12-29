@@ -1,37 +1,37 @@
 {
   "result": "unchanged",
-  "checkedAt": "2026-12-29T16:25:28.840Z",
-  "lastGoodCheckAt": "2026-12-29T16:25:28.840Z",
+  "checkedAt": "2026-12-29T16:31:22.498Z",
+  "lastGoodCheckAt": "2026-12-29T16:31:22.498Z",
   "liveVersion": "39bef1e92e8738f3",
   "tries": 1,
   "failedGates": [],
   "v2": {
     "ok": true,
-    "version": "d7ac09b0000dc152",
+    "version": "6f989c8c6a7d62df",
     "cities": {
       "tel-aviv": {
         "state": "fresh",
-        "lastFreshAt": "2026-12-29T16:25:25.975Z",
+        "lastFreshAt": "2026-12-29T16:31:19.458Z",
         "spots": 924
       },
       "ramat-gan": {
         "state": "fresh",
-        "lastFreshAt": "2026-12-29T16:25:25.975Z",
+        "lastFreshAt": "2026-12-29T16:31:19.458Z",
         "spots": 129
       },
       "herzliya": {
         "state": "fresh",
-        "lastFreshAt": "2026-12-29T16:25:25.975Z",
+        "lastFreshAt": "2026-12-29T16:31:19.458Z",
         "spots": 35
       },
       "raanana": {
         "state": "fresh",
-        "lastFreshAt": "2026-12-29T16:25:25.975Z",
+        "lastFreshAt": "2026-12-29T16:31:19.458Z",
         "spots": 2
       },
       "jerusalem": {
         "state": "fresh",
-        "lastFreshAt": "2026-12-29T16:25:25.975Z",
+        "lastFreshAt": "2026-12-29T16:31:19.458Z",
         "spots": 121
       }
     }
