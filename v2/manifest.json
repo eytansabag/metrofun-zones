@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "version": "6f989c8c6a7d62df",
-  "generatedAt": "2027-01-01T07:42:40.709Z",
+  "generatedAt": "2027-01-01T12:49:58.399Z",
   "credit": "Zone data: Tel Aviv-Yafo Municipality (open data)",
   "cities": [
     {
@@ -27,7 +27,7 @@
       "id": "ramat-gan",
       "source": "server",
       "state": "fresh",
-      "asOf": "2027-01-01T07:42:40.709Z",
+      "asOf": "2027-01-01T12:49:58.399Z",
       "counts": {
         "spots": 129,
         "pins": 127,
@@ -49,7 +49,7 @@
       "id": "herzliya",
       "source": "server",
       "state": "fresh",
-      "asOf": "2027-01-01T07:42:40.709Z",
+      "asOf": "2027-01-01T12:49:58.399Z",
       "counts": {
         "spots": 35,
         "pins": 35,
@@ -61,7 +61,7 @@
       "id": "raanana",
       "source": "server",
       "state": "fresh",
-      "asOf": "2027-01-01T07:42:40.709Z",
+      "asOf": "2027-01-01T12:49:58.399Z",
       "counts": {
         "spots": 2,
         "pins": 2,
@@ -73,7 +73,7 @@
       "id": "jerusalem",
       "source": "server",
       "state": "fresh",
-      "asOf": "2027-01-01T07:42:40.709Z",
+      "asOf": "2027-01-01T12:49:58.399Z",
       "counts": {
         "spots": 121,
         "pins": 121,
